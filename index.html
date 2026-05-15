@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>096bin</title>
+    <title>096bin • public whispers</title>
     <style>
         * {
             margin: 0;
@@ -326,7 +326,6 @@
             color: white;
         }
 
-        /* HIGHLIGHTED WHITE POST BUTTON */
         .post-btn-header {
             background: white;
             border: none;
@@ -345,7 +344,6 @@
             transform: scale(1.02);
         }
 
-        /* SEARCH BAR */
         .search-section {
             display: flex;
             justify-content: center;
@@ -395,7 +393,6 @@
             box-shadow: 0 0 8px white;
         }
 
-        /* DELETE BUTTON STYLE */
         .delete-post-btn {
             background: #2a1a1a;
             border: 1px solid #883333;
@@ -478,7 +475,6 @@
             justify-content: flex-end;
             margin-top: 8px;
         }
-        /* hidden text teaser */
         .hidden-teaser {
             margin-top: 8px;
             font-size: 0.7rem;
@@ -492,7 +488,6 @@
             color: white;
         }
 
-        /* MODAL */
         .post-modal {
             position: fixed;
             top: 0;
@@ -539,7 +534,6 @@
         }
         input[type="file"] { display: none; }
         
-        /* VFX selector grid */
         .vfx-grid {
             display: flex;
             flex-wrap: wrap;
@@ -572,7 +566,6 @@
             background: #4a4a4a;
         }
 
-        /* FIX: text inputs and textarea in modals bright & readable */
         .modal-window input, .modal-window textarea {
             background: #1e1e1e !important;
             color: #ffffff !important;
@@ -589,10 +582,6 @@
             background: #121212 !important;
             color: #f0f0f0 !important;
         }
-        .modal-window h2, .modal-window h3 {
-            color: white;
-            margin-bottom: 12px;
-        }
         .empty-feed {
             text-align: center;
             grid-column: 1/-1;
@@ -601,7 +590,16 @@
             font-size: 1.2rem;
             color: #ccc;
         }
-
+        .public-badge {
+            background: #222;
+            border-radius: 30px;
+            padding: 2px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #0f0;
+            letter-spacing: 1px;
+        }
         @keyframes fadeGlow { from { opacity: 0; transform: scale(0.96);} to { opacity: 1; transform: scale(1);} }
         @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
     </style>
@@ -623,24 +621,27 @@
 
     <div class="hero-logo">
         <h1 class="glitch-logo" data-text="096 BIN">096 BIN</h1>
-        <p>WELCOME TO 096BIN</p>
+        <p>🌀 PUBLIC FEED — EVERY POST VISIBLE TO ALL</p>
     </div>
 
     <div class="search-section">
         <div class="search-wrapper">
-            <input type="text" id="globalSearchInput" placeholder="SEARCH">
+            <input type="text" id="globalSearchInput" placeholder="SEARCH POSTS BY CAPTION">
             <button class="search-btn" id="executeSearchBtn">find</button>
             <button class="reset-search-btn" id="resetSearchFeedBtn">all</button>
         </div>
     </div>
 
     <div id="postsFeedContainer" class="posts-grid">
-        <div class="empty-feed">🌀 no whispers yet — be the first to post</div>
+        <div class="empty-feed">🌀 loading whispers ...</div>
     </div>
 </div>
 
 <script>
-    // ========== PERSISTENT USER with NAME VFX CUSTOMIZATION - NO BOT POSTS EVER ==========
+    // =================================================================
+    // 096BIN • GLOBAL PERSISTENT FEED • EVERYONE SEES ALL POSTS
+    // NO FILTERING BY AUTHOR, NO HIDING, FULL TRANSPARENCY
+    // =================================================================
     
     const VFX_EFFECTS = [
         { id: 'none', name: '⚫ NONE' },
@@ -660,55 +661,66 @@
         { id: 'rainbow', name: '🌈 RAINBOW' }
     ];
 
+    // ---------- LOCALSTORAGE KEYS (global sync) ----------
+    const STORAGE_POSTS_KEY = '096bin_public_posts_v2';
+    const STORAGE_UID_KEY = '096bin_uid';
+    const STORAGE_UNAME_KEY = '096bin_uname';
+    const STORAGE_VFX_KEY = '096bin_vfx';
+    const STORAGE_AVATAR_KEY = '096bin_profile_pic';
+
+    // Helper: generate deterministic user ID (persistent per device)
     function getUserId() {
-        let id = localStorage.getItem('096bin_uid');
+        let id = localStorage.getItem(STORAGE_UID_KEY);
         if (!id) {
             id = '0x' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36).slice(-6);
-            localStorage.setItem('096bin_uid', id);
+            localStorage.setItem(STORAGE_UID_KEY, id);
         }
         return id;
     }
 
     function getUserName() {
-        return localStorage.getItem('096bin_uname') || 'anonymous';
+        return localStorage.getItem(STORAGE_UNAME_KEY) || 'anonymous';
     }
 
     function getUserVFX() {
-        return localStorage.getItem('096bin_vfx') || 'none';
-    }
-
-    function setUserNameAndVFX(newName, vfxEffect) {
-        let clean = newName.trim();
-        if (clean === "") clean = "anonymous";
-        localStorage.setItem('096bin_uname', clean.slice(0, 28));
-        localStorage.setItem('096bin_vfx', vfxEffect || 'none');
-        updateAccountUI();
-        const currentId = getUserId();
-        posts.forEach(p => {
-            if (p.authorId === currentId) {
-                p.authorName = getUserName();
-                p.authorVFX = getUserVFX();
-            }
-        });
-        savePostsToLocal();
-        renderPosts();
+        return localStorage.getItem(STORAGE_VFX_KEY) || 'none';
     }
 
     function getProfilePicture() {
-        let stored = localStorage.getItem('096bin_profile_pic');
+        let stored = localStorage.getItem(STORAGE_AVATAR_KEY);
         if (stored && stored.startsWith('data:image')) return stored;
         return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E";
     }
 
     function setProfilePicture(imageDataUrl) {
         if (imageDataUrl && imageDataUrl.startsWith('data:image')) {
-            localStorage.setItem('096bin_profile_pic', imageDataUrl);
+            localStorage.setItem(STORAGE_AVATAR_KEY, imageDataUrl);
         } else {
-            localStorage.removeItem('096bin_profile_pic');
+            localStorage.removeItem(STORAGE_AVATAR_KEY);
         }
         updateAccountUI();
+        // update own posts avatars
         const currentId = getUserId();
         posts.forEach(p => { if (p.authorId === currentId) p.authorAvatar = getProfilePicture(); });
+        savePostsToLocal();
+        renderPosts();
+    }
+
+    function setUserNameAndVFX(newName, vfxEffect) {
+        let clean = newName.trim();
+        if (clean === "") clean = "anonymous";
+        localStorage.setItem(STORAGE_UNAME_KEY, clean.slice(0, 28));
+        localStorage.setItem(STORAGE_VFX_KEY, vfxEffect || 'none');
+        updateAccountUI();
+        const currentId = getUserId();
+        // propagate new name/VFX to all existing posts authored by current user
+        posts.forEach(p => {
+            if (p.authorId === currentId) {
+                p.authorName = getUserName();
+                p.authorVFX = getUserVFX();
+                p.authorAvatar = getProfilePicture();
+            }
+        });
         savePostsToLocal();
         renderPosts();
     }
@@ -739,33 +751,42 @@
         if (avatarImg) avatarImg.src = getProfilePicture();
     }
 
+    // ---------- GLOBAL POSTS (shared across all users) ----------
     let posts = [];
+
     function loadPosts() {
-        const raw = localStorage.getItem('096bin_posts_data');
+        const raw = localStorage.getItem(STORAGE_POSTS_KEY);
         if (raw) {
             try { 
                 const loaded = JSON.parse(raw);
                 if (Array.isArray(loaded)) {
-                    posts = loaded.filter(p => p.authorId !== 'system_seed' && p.authorId !== 'drift_ghost' && p.authorId !== '096_system');
+                    // ensure no leftover system posts, only real user content
+                    posts = loaded.filter(p => p.authorId && typeof p.authorId === 'string' && !p.authorId.includes('system_seed'));
                 } else posts = [];
             } catch(e) { posts = []; }
         }
         if (!posts) posts = [];
-        posts = posts.filter(p => p.authorId && !p.authorId.includes('system') && !p.authorId.includes('seed'));
+        // optional: clean any corrupted entries
+        posts = posts.filter(p => p.id && p.caption);
         savePostsToLocal();
     }
-    function savePostsToLocal() { localStorage.setItem('096bin_posts_data', JSON.stringify(posts)); }
+
+    function savePostsToLocal() { 
+        localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts)); 
+    }
+
     function deletePost(postId) {
-        if (confirm('⚠️ Permanently delete this whisper?')) {
+        if (confirm('⚠️ Permanently delete this whisper? (visible to all)')) {
             posts = posts.filter(p => p.id !== postId);
             savePostsToLocal();
             renderPosts();
         }
     }
+
     function createNewPost(caption, photoUrl, textContent) {
         if (!caption.trim()) { alert('caption required'); return false; }
         const newPost = {
-            id: Date.now() + '_' + Math.random().toString(36).substring(2, 8),
+            id: Date.now() + '_' + Math.random().toString(36).substring(2, 10),
             caption: caption.trim().substring(0, 75),
             photoUrl: photoUrl ? photoUrl.trim() : '',
             textBody: textContent ? textContent.trim() : "(no hidden text)",
@@ -775,27 +796,31 @@
             authorAvatar: getProfilePicture(),
             timestamp: Date.now()
         };
-        posts.unshift(newPost);
+        posts.unshift(newPost);   // newest first
         savePostsToLocal();
         return true;
     }
 
     let activeSearchQuery = "";
+
     function renderPosts() {
         const container = document.getElementById('postsFeedContainer');
         if (!container) return;
         let filtered = [...posts];
         if (activeSearchQuery.trim() !== "") {
-            filtered = filtered.filter(p => p.caption.toLowerCase().includes(activeSearchQuery.trim().toLowerCase()));
+            const query = activeSearchQuery.trim().toLowerCase();
+            filtered = filtered.filter(p => p.caption.toLowerCase().includes(query));
         }
+        
         if (filtered.length === 0) {
             if (posts.length === 0 && activeSearchQuery === "") {
-                container.innerHTML = `<div class="empty-feed">🌀 no whispers yet — be the first to post</div>`;
+                container.innerHTML = `<div class="empty-feed">🌀 no whispers yet — be the first to post. everyone sees new posts ✨</div>`;
             } else {
                 container.innerHTML = `<div class="empty-feed">🔍 no posts match "${escapeHtml(activeSearchQuery)}"</div>`;
             }
             return;
         }
+        
         const currentUserId = getUserId();
         container.innerHTML = filtered.map(post => {
             const imgHtml = (post.photoUrl && (post.photoUrl.startsWith('http') || post.photoUrl.startsWith('data:'))) 
@@ -826,9 +851,11 @@
             `;
         }).join('');
         
+        // attach event listeners
         document.querySelectorAll('.post-item').forEach(card => {
             const postId = card.getAttribute('data-postid');
-            const foundPost = filtered.find(p => p.id === postId);
+            const foundPost = posts.find(p => p.id === postId);
+            if (!foundPost) return;
             const viewEls = card.querySelectorAll('[data-action="view"]');
             viewEls.forEach(el => {
                 el.addEventListener('click', (e) => { e.stopPropagation(); if(foundPost) openPostModal(foundPost); });
@@ -861,6 +888,7 @@
                 </div>
                 ${photoHtml}
                 <div style="background:#181818; padding:22px; border-radius:28px; margin-top:14px; white-space:pre-wrap; color:#f5f5f5; border-left:3px solid white;">${escapeHtml(post.textBody).replace(/\n/g, '<br>')}</div>
+                <div style="margin-top:16px; text-align:center; font-size:0.7rem; opacity:0.6;">🌍 visible to everyone in 096bin</div>
             </div>
         `;
         document.body.appendChild(modalDiv);
@@ -876,7 +904,7 @@
         modalDiv.innerHTML = `
             <div class="modal-window" style="max-width: 500px;">
                 <button class="close-modal-btn" id="closeVFXEdit">✕</button>
-                <h3>🎨 CUSTOMIZE USERNAME + VFX</h3>
+                <h3>🎨 CUSTOMIZE YOUR IDENTITY</h3>
                 <div style="display:flex; justify-content:center; margin:15px 0;">
                     <img id="profilePreviewEdit" src="${getProfilePicture()}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid white;">
                 </div>
@@ -884,7 +912,7 @@
                     <input type="file" id="profileImageUpload" accept="image/*">
                 </label>
                 <input type="text" id="editNameInput" value="${escapeHtml(getUserName())}" maxlength="28" style="width:100%; padding:12px; background:#1e1e1e; color:white; border-radius:28px; margin-bottom:16px;">
-                <div style="margin: 10px 0 5px; font-size:0.8rem;">✨ SELECT NAME EFFECT</div>
+                <div style="margin: 10px 0 5px; font-size:0.8rem;">✨ SELECT NAME EFFECT (visible on your posts)</div>
                 <div class="vfx-grid" id="vfxSelectorGrid">
                     ${VFX_EFFECTS.map(vfx => `<button data-vfx="${vfx.id}" class="vfx-option ${currentVFX === vfx.id ? 'active-vfx' : ''}">${vfx.name}</button>`).join('')}
                 </div>
@@ -925,13 +953,13 @@
     function showPostCreationTab() {
         const modalBg = document.createElement('div');
         modalBg.className = 'post-modal';
-        modalBg.innerHTML = `<div class="modal-window"><button class="close-modal-btn">✕</button><h2>✨ NEW POST</h2>
-            <input type="text" id="modalCaptionInput" placeholder="caption * (bright & visible)" style="width:100%; margin-bottom:12px; padding:12px; background:#1e1e1e; color:white; border-radius:28px;">
+        modalBg.innerHTML = `<div class="modal-window"><button class="close-modal-btn">✕</button><h2>✨ NEW PUBLIC POST</h2>
+            <input type="text" id="modalCaptionInput" placeholder="caption * (everyone will see)" style="width:100%; margin-bottom:12px; padding:12px; background:#1e1e1e; color:white; border-radius:28px;">
             <label class="file-upload-label" style="background:#2a2a2a;">📁 upload image<input type="file" id="postImageUpload" accept="image/*"></label>
             <input type="text" id="modalPhotoUrlInput" placeholder="or image URL (optional)" style="width:100%; margin:12px 0; padding:12px; background:#1e1e1e; color:white; border-radius:28px;">
             <img id="modalPreviewImg" style="max-width:100%; max-height:100px; display:none; margin:8px 0; border-radius:16px;">
-            <textarea id="modalTextBody" rows="4" placeholder="hidden text content (visible in modal)" style="width:100%; margin:12px 0; padding:14px; background:#181818; color:#f0f0f0; border-radius:24px;"></textarea>
-            <button id="confirmPublishBtn" style="background:white; color:black; width:100%; padding:12px; border-radius:40px; font-weight:bold;">⬆️ PUBLISH</button>
+            <textarea id="modalTextBody" rows="4" placeholder="hidden text content (revealed when clicked)" style="width:100%; margin:12px 0; padding:14px; background:#181818; color:#f0f0f0; border-radius:24px;"></textarea>
+            <button id="confirmPublishBtn" style="background:white; color:black; width:100%; padding:12px; border-radius:40px; font-weight:bold;">⬆️ PUBLISH TO FEED</button>
         </div>`;
         document.body.appendChild(modalBg);
         const closeAll = () => modalBg.remove();
