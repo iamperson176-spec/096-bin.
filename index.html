@@ -118,10 +118,10 @@
             display: inline-block;
         }
 
-        /* ========== USERNAME VFX CLASSES ========== */
+        /* ========== USERNAME VFX CLASSES (BRIGHT & READABLE) ========== */
         .vfx-glitch {
             animation: glitchEffect 0.25s infinite alternate;
-            text-shadow: 2px 0 rgba(255,255,255,0.8), -2px 0 rgba(255,255,255,0.5);
+            text-shadow: 2px 0 rgba(255,255,255,0.9), -2px 0 rgba(255,255,255,0.7);
         }
         .vfx-shake {
             animation: shakeEffect 0.12s infinite;
@@ -140,14 +140,14 @@
         }
         .vfx-ghost {
             animation: ghostFade 2s ease-in-out infinite;
-            opacity: 0.7;
+            opacity: 0.85;
         }
         .vfx-scanline {
             animation: scanPulse 1.2s infinite;
         }
         .vfx-static {
             animation: staticFlicker 0.08s infinite;
-            text-shadow: 1px 1px 0 white, -1px -1px 0 #888;
+            text-shadow: 1px 1px 0 white, -1px -1px 0 #aaa;
         }
         .vfx-matrix {
             color: #0f0;
@@ -160,13 +160,13 @@
             animation: icePulse 1.2s infinite;
         }
         .vfx-blood {
-            color: #ff3366;
+            color: #ff6680;
             text-shadow: 0 0 3px red, 0 0 8px darkred;
             animation: bloodDrip 0.9s infinite alternate;
         }
         .vfx-hologram {
             animation: hologramFlicker 0.3s infinite;
-            text-shadow: 0 0 8px rgba(255,255,255,0.8);
+            text-shadow: 0 0 8px rgba(255,255,255,0.9);
             letter-spacing: 2px;
         }
         .vfx-typewriter {
@@ -176,8 +176,8 @@
             animation: blinkCursor 0.75s step-end infinite;
         }
         .vfx-fire {
-            color: #ff6600;
-            text-shadow: 0 0 4px #ff3300, 0 0 8px #ff8800;
+            color: #ff884d;
+            text-shadow: 0 0 4px #ff4400, 0 0 8px #ff8800;
             animation: fireFlicker 0.15s infinite alternate;
         }
         .vfx-rainbow {
@@ -201,20 +201,20 @@
             100% { transform: translate(0px, 0px); }
         }
         @keyframes pulseWhite {
-            0% { text-shadow: 0 0 2px white; opacity: 0.8; }
-            100% { text-shadow: 0 0 15px white, 0 0 8px #fff; opacity: 1; }
+            0% { text-shadow: 0 0 2px white; opacity: 0.9; }
+            100% { text-shadow: 0 0 18px white, 0 0 8px #fff; opacity: 1; }
         }
         @keyframes sparkleFlow {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
         @keyframes ghostFade {
-            0% { opacity: 0.5; text-shadow: none; }
-            100% { opacity: 1; text-shadow: 0 0 6px white; }
+            0% { opacity: 0.6; text-shadow: none; }
+            100% { opacity: 1; text-shadow: 0 0 8px white; }
         }
         @keyframes scanPulse {
             0% { text-shadow: 0 0 0 white; letter-spacing: 0px; }
-            50% { text-shadow: 0 0 4px white; letter-spacing: 1px; }
+            50% { text-shadow: 0 0 5px white; letter-spacing: 1px; }
             100% { text-shadow: 0 0 0 white; letter-spacing: 0px; }
         }
         @keyframes staticFlicker {
@@ -223,19 +223,19 @@
         }
         @keyframes matrixRain {
             0% { text-shadow: 0 0 2px #0f0; }
-            100% { text-shadow: 0 0 12px #0f0, 0 0 5px #0f0; }
+            100% { text-shadow: 0 0 14px #0f0, 0 0 6px #0f0; }
         }
         @keyframes icePulse {
             0% { text-shadow: 0 0 2px cyan; }
-            100% { text-shadow: 0 0 12px deepskyblue, 0 0 5px cyan; }
+            100% { text-shadow: 0 0 14px deepskyblue, 0 0 5px cyan; }
         }
         @keyframes bloodDrip {
             0% { text-shadow: 0 0 1px red; transform: translateY(0px); }
-            100% { text-shadow: 0 0 8px darkred; transform: translateY(1px); }
+            100% { text-shadow: 0 0 10px #ff3b6f; transform: translateY(1px); }
         }
         @keyframes hologramFlicker {
             0% { opacity: 0.8; letter-spacing: 1px; }
-            100% { opacity: 1; letter-spacing: 3px; text-shadow: 0 0 12px white; }
+            100% { opacity: 1; letter-spacing: 3px; text-shadow: 0 0 14px white; }
         }
         @keyframes blinkCursor {
             0%, 100% { border-color: white; }
@@ -243,7 +243,7 @@
         }
         @keyframes fireFlicker {
             0% { text-shadow: 0 0 2px #ff4400; opacity: 0.9; }
-            100% { text-shadow: 0 0 12px #ff8800, 0 0 4px #ff2200; opacity: 1; }
+            100% { text-shadow: 0 0 14px #ffaa44, 0 0 5px #ff2200; opacity: 1; }
         }
         @keyframes rainbowShift {
             0% { background-position: 0% 50%; }
@@ -305,21 +305,25 @@
         .hero-logo p {
             font-size: 1rem;
             letter-spacing: 3px;
-            opacity: 0.85;
+            opacity: 0.9;
             margin-top: 12px;
             font-weight: bold;
-            color: #ddd;
+            color: #eee;
         }
 
         .edit-name-trigger {
             background: none;
-            border: 1px dashed #555;
-            color: #ccc;
+            border: 1px dashed #aaa;
+            color: #ddd;
             padding: 4px 12px;
             border-radius: 26px;
             font-size: 0.7rem;
             cursor: pointer;
             transition: 0.2s;
+        }
+        .edit-name-trigger:hover {
+            border-color: white;
+            color: white;
         }
 
         /* HIGHLIGHTED WHITE POST BUTTON */
@@ -375,7 +379,7 @@
             font-family: monospace;
         }
         #globalSearchInput::placeholder {
-            color: #888;
+            color: #aaa;
         }
         .search-btn, .reset-search-btn {
             background: #222;
@@ -395,7 +399,7 @@
         .delete-post-btn {
             background: #2a1a1a;
             border: 1px solid #883333;
-            color: #ff8888;
+            color: #ff9999;
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.65rem;
@@ -405,7 +409,7 @@
         }
         .delete-post-btn:hover {
             background: #441111;
-            border-color: #ff4444;
+            border-color: #ff5555;
             color: white;
         }
 
@@ -416,7 +420,7 @@
             margin-top: 32px;
         }
         .post-item {
-            background: rgba(8, 8, 8, 0.85);
+            background: rgba(10, 10, 10, 0.92);
             backdrop-filter: blur(6px);
             border-radius: 32px;
             padding: 18px;
@@ -427,13 +431,16 @@
         .post-item:hover {
             transform: translateY(-6px);
             border-color: #fff;
-            box-shadow: 0 8px 20px rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.15);
         }
         .post-caption-preview {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: bold;
             margin-bottom: 12px;
             cursor: pointer;
+            color: #ffffff;
+            text-shadow: 0 0 2px rgba(255,255,255,0.5);
+            word-break: break-word;
         }
         .post-image-preview {
             max-width: 100%;
@@ -442,12 +449,13 @@
             border-radius: 20px;
             margin: 8px 0;
             cursor: pointer;
+            border: 1px solid #444;
         }
         .post-footer-meta {
             display: flex;
             justify-content: space-between;
-            font-size: 0.7rem;
-            color: #aaa;
+            font-size: 0.75rem;
+            color: #ccc;
             margin-top: 14px;
             padding-top: 10px;
             border-top: 1px dashed #333;
@@ -470,6 +478,19 @@
             justify-content: flex-end;
             margin-top: 8px;
         }
+        /* hidden text teaser */
+        .hidden-teaser {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            text-align: right;
+            opacity: 0.8;
+            color: #aaa;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .hidden-teaser:hover {
+            color: white;
+        }
 
         /* MODAL */
         .post-modal {
@@ -478,8 +499,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.96);
-            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.97);
+            backdrop-filter: blur(14px);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -487,15 +508,16 @@
             animation: modalFade 0.2s ease;
         }
         .modal-window {
-            background: #0b0b0b;
+            background: #0f0f0f;
             width: 90%;
             max-width: 650px;
             max-height: 85vh;
             border-radius: 48px;
-            border: 1px solid #ffffff66;
+            border: 1px solid #ffffffaa;
             padding: 32px;
             overflow-y: auto;
             position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
         }
         .close-modal-btn {
             position: absolute;
@@ -513,6 +535,7 @@
             border-radius: 40px;
             cursor: pointer;
             display: inline-block;
+            color: #ddd;
         }
         input[type="file"] { display: none; }
         
@@ -533,10 +556,11 @@
             border: 1px solid #555;
             padding: 6px 14px;
             border-radius: 40px;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             cursor: pointer;
             transition: 0.1s;
             font-family: monospace;
+            color: #eee;
         }
         .vfx-option.active-vfx {
             background: white;
@@ -545,15 +569,37 @@
             font-weight: bold;
         }
         .vfx-option:hover {
-            background: #3a3a3a;
+            background: #4a4a4a;
         }
 
+        /* FIX: text inputs and textarea in modals bright & readable */
+        .modal-window input, .modal-window textarea {
+            background: #1e1e1e !important;
+            color: #ffffff !important;
+            border: 1px solid #3a3a3a !important;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        .modal-window input:focus, .modal-window textarea:focus {
+            border-color: white !important;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+        .modal-window textarea {
+            background: #121212 !important;
+            color: #f0f0f0 !important;
+        }
+        .modal-window h2, .modal-window h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
         .empty-feed {
             text-align: center;
             grid-column: 1/-1;
             padding: 56px;
-            opacity: 0.7;
+            opacity: 0.85;
             font-size: 1.2rem;
+            color: #ccc;
         }
 
         @keyframes fadeGlow { from { opacity: 0; transform: scale(0.96);} to { opacity: 1; transform: scale(1);} }
@@ -596,7 +642,6 @@
 <script>
     // ========== PERSISTENT USER with NAME VFX CUSTOMIZATION - NO BOT POSTS EVER ==========
     
-    // List of all available VFX effects for username
     const VFX_EFFECTS = [
         { id: 'none', name: '⚫ NONE' },
         { id: 'glitch', name: '📺 GLITCH' },
@@ -638,7 +683,6 @@
         localStorage.setItem('096bin_uname', clean.slice(0, 28));
         localStorage.setItem('096bin_vfx', vfxEffect || 'none');
         updateAccountUI();
-        // Update all posts from this user
         const currentId = getUserId();
         posts.forEach(p => {
             if (p.authorId === currentId) {
@@ -675,16 +719,13 @@
             'vfx-scanline', 'vfx-static', 'vfx-matrix', 'vfx-ice', 'vfx-blood', 'vfx-hologram', 
             'vfx-typewriter', 'vfx-fire', 'vfx-rainbow'];
         element.classList.remove(...allVFXClasses);
-        
         const effectMap = {
             'glitch': 'vfx-glitch', 'shake': 'vfx-shake', 'pulse': 'vfx-pulse', 'sparkle': 'vfx-sparkle',
             'ghost': 'vfx-ghost', 'scanline': 'vfx-scanline', 'static': 'vfx-static', 'matrix': 'vfx-matrix',
             'ice': 'vfx-ice', 'blood': 'vfx-blood', 'hologram': 'vfx-hologram', 'typewriter': 'vfx-typewriter',
             'fire': 'vfx-fire', 'rainbow': 'vfx-rainbow'
         };
-        if (effectMap[effectId]) {
-            element.classList.add(effectMap[effectId]);
-        }
+        if (effectMap[effectId]) element.classList.add(effectMap[effectId]);
     }
 
     function updateAccountUI() {
@@ -698,39 +739,29 @@
         if (avatarImg) avatarImg.src = getProfilePicture();
     }
 
-    // ---------- POSTS MODEL - COMPLETELY EMPTY, NO BOT POSTS ----------
     let posts = [];
-
     function loadPosts() {
         const raw = localStorage.getItem('096bin_posts_data');
         if (raw) {
             try { 
                 const loaded = JSON.parse(raw);
-                // ONLY keep posts that are from real users (no bot/system seeding)
-                // Also filter out any old bot posts if they somehow exist
                 if (Array.isArray(loaded)) {
                     posts = loaded.filter(p => p.authorId !== 'system_seed' && p.authorId !== 'drift_ghost' && p.authorId !== '096_system');
-                } else {
-                    posts = [];
-                }
+                } else posts = [];
             } catch(e) { posts = []; }
         }
         if (!posts) posts = [];
-        // Ensure no posts with suspicious IDs
         posts = posts.filter(p => p.authorId && !p.authorId.includes('system') && !p.authorId.includes('seed'));
         savePostsToLocal();
     }
-
     function savePostsToLocal() { localStorage.setItem('096bin_posts_data', JSON.stringify(posts)); }
-
     function deletePost(postId) {
-        if (confirm('⚠️ Permanently delete this whisper? It cannot be undone.')) {
+        if (confirm('⚠️ Permanently delete this whisper?')) {
             posts = posts.filter(p => p.id !== postId);
             savePostsToLocal();
             renderPosts();
         }
     }
-
     function createNewPost(caption, photoUrl, textContent) {
         if (!caption.trim()) { alert('caption required'); return false; }
         const newPost = {
@@ -771,17 +802,14 @@
                 ? `<img class="post-image-preview" src="${escapeHtml(post.photoUrl)}" loading="lazy" onerror="this.style.display='none'" alt="visual">` : '';
             const dateStr = new Date(post.timestamp).toLocaleString();
             const avatarHtml = post.authorAvatar ? `<img class="author-avatar-sm" src="${escapeHtml(post.authorAvatar)}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23666%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%2014c-2.67%200-8%201.34-8%204v2h16v-2c0-2.66-5.33-4-8-4z%22%2F%3E%3C%2Fsvg%3E'">` : '';
-            
             const effectMap = {
-                'glitch': 'vfx-glitch', 'shake': 'vfx-shake', 'pulse': 'vfx-pulse', 'sparkle': 'vfx-sparkle',
-                'ghost': 'vfx-ghost', 'scanline': 'vfx-scanline', 'static': 'vfx-static', 'matrix': 'vfx-matrix',
-                'ice': 'vfx-ice', 'blood': 'vfx-blood', 'hologram': 'vfx-hologram', 'typewriter': 'vfx-typewriter',
-                'fire': 'vfx-fire', 'rainbow': 'vfx-rainbow'
+                'glitch':'vfx-glitch','shake':'vfx-shake','pulse':'vfx-pulse','sparkle':'vfx-sparkle',
+                'ghost':'vfx-ghost','scanline':'vfx-scanline','static':'vfx-static','matrix':'vfx-matrix',
+                'ice':'vfx-ice','blood':'vfx-blood','hologram':'vfx-hologram','typewriter':'vfx-typewriter',
+                'fire':'vfx-fire','rainbow':'vfx-rainbow'
             };
             const nameStyle = effectMap[post.authorVFX] || '';
-            
             const showDelete = (post.authorId === currentUserId);
-            
             return `
                 <div class="post-item" data-postid="${post.id}">
                     <div class="post-caption-preview" data-action="view">📌 ${escapeHtml(post.caption)}</div>
@@ -790,84 +818,63 @@
                         <span class="author-name-with-effect" data-action="view">${avatarHtml} <span class="${nameStyle}" style="display:inline-block;">${escapeHtml(post.authorName)}</span></span>
                         <span data-action="view">⏱️ ${dateStr}</span>
                     </div>
+                    <div class="hidden-teaser" data-action="view">🔒 click to reveal hidden text →</div>
                     <div class="post-actions">
                         ${showDelete ? `<button class="delete-post-btn" data-postid="${post.id}">🗑 DELETE</button>` : ''}
                     </div>
-                    <div style="margin-top: 8px; font-size:0.65rem; text-align:right; opacity:0.6;" data-action="view">🔒 click to reveal text →</div>
                 </div>
             `;
         }).join('');
         
-        // Attach event listeners
         document.querySelectorAll('.post-item').forEach(card => {
             const postId = card.getAttribute('data-postid');
-            // View post click (anywhere except delete button)
-            const viewElements = card.querySelectorAll('[data-action="view"]');
-            viewElements.forEach(el => {
-                el.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const found = filtered.find(p => p.id === postId);
-                    if (found) openPostModal(found);
-                });
+            const foundPost = filtered.find(p => p.id === postId);
+            const viewEls = card.querySelectorAll('[data-action="view"]');
+            viewEls.forEach(el => {
+                el.addEventListener('click', (e) => { e.stopPropagation(); if(foundPost) openPostModal(foundPost); });
             });
-            // Delete button
-            const deleteBtn = card.querySelector('.delete-post-btn');
-            if (deleteBtn) {
-                deleteBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    deletePost(postId);
-                });
-            }
-            // Click on card background also opens modal
-            card.addEventListener('click', (e) => {
-                if (e.target.classList.contains('delete-post-btn')) return;
-                const found = filtered.find(p => p.id === postId);
-                if (found) openPostModal(found);
-            });
+            const delBtn = card.querySelector('.delete-post-btn');
+            if(delBtn) delBtn.addEventListener('click', (e) => { e.stopPropagation(); deletePost(postId); });
+            card.addEventListener('click', (e) => { if(!e.target.classList.contains('delete-post-btn') && foundPost) openPostModal(foundPost); });
         });
     }
 
     function openPostModal(post) {
         const modalDiv = document.createElement('div');
         modalDiv.className = 'post-modal';
-        const photoHtml = (post.photoUrl && (post.photoUrl.startsWith('http') || post.photoUrl.startsWith('data:'))) ? `<img style="max-width:100%; border-radius:28px; margin:16px 0" src="${escapeHtml(post.photoUrl)}">` : '';
-        
+        const photoHtml = (post.photoUrl && (post.photoUrl.startsWith('http') || post.photoUrl.startsWith('data:'))) ? `<img style="max-width:100%; border-radius:28px; margin:16px 0; border:1px solid #555;" src="${escapeHtml(post.photoUrl)}">` : '';
         const effectMap = {
-            'glitch': 'vfx-glitch', 'shake': 'vfx-shake', 'pulse': 'vfx-pulse', 'sparkle': 'vfx-sparkle',
-            'ghost': 'vfx-ghost', 'scanline': 'vfx-scanline', 'static': 'vfx-static', 'matrix': 'vfx-matrix',
-            'ice': 'vfx-ice', 'blood': 'vfx-blood', 'hologram': 'vfx-hologram', 'typewriter': 'vfx-typewriter',
-            'fire': 'vfx-fire', 'rainbow': 'vfx-rainbow'
+            'glitch':'vfx-glitch','shake':'vfx-shake','pulse':'vfx-pulse','sparkle':'vfx-sparkle',
+            'ghost':'vfx-ghost','scanline':'vfx-scanline','static':'vfx-static','matrix':'vfx-matrix',
+            'ice':'vfx-ice','blood':'vfx-blood','hologram':'vfx-hologram','typewriter':'vfx-typewriter',
+            'fire':'vfx-fire','rainbow':'vfx-rainbow'
         };
         const nameStyle = effectMap[post.authorVFX] || '';
-        
         modalDiv.innerHTML = `
             <div class="modal-window">
                 <button class="close-modal-btn">✕</button>
                 <h2>✧ ${escapeHtml(post.caption)}</h2>
                 <div style="display:flex; gap:12px; align-items:center; margin:10px 0;">
-                    <img src="${escapeHtml(post.authorAvatar)}" style="width:32px; height:32px; border-radius:50%;">
-                    <span class="${nameStyle}" style="font-size:1.1rem;">${escapeHtml(post.authorName)}</span>
+                    <img src="${escapeHtml(post.authorAvatar)}" style="width:36px; height:36px; border-radius:50%; border:1px solid #aaa;">
+                    <span class="${nameStyle}" style="font-size:1.2rem;">${escapeHtml(post.authorName)}</span>
                     <span>📅 ${new Date(post.timestamp).toLocaleString()}</span>
                 </div>
                 ${photoHtml}
-                <div style="background:#151515; padding:20px; border-radius:28px; margin-top:12px; white-space:pre-wrap;">${escapeHtml(post.textBody).replace(/\n/g, '<br>')}</div>
+                <div style="background:#181818; padding:22px; border-radius:28px; margin-top:14px; white-space:pre-wrap; color:#f5f5f5; border-left:3px solid white;">${escapeHtml(post.textBody).replace(/\n/g, '<br>')}</div>
             </div>
         `;
         document.body.appendChild(modalDiv);
-        const closeBtn = modalDiv.querySelector('.close-modal-btn');
-        const closeModal = () => modalDiv.remove();
-        closeBtn.addEventListener('click', closeModal);
-        modalDiv.addEventListener('click', (e) => { if (e.target === modalDiv) closeModal(); });
+        const close = () => modalDiv.remove();
+        modalDiv.querySelector('.close-modal-btn').addEventListener('click', close);
+        modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) close(); });
     }
 
-    // ---- VFX EDITOR (clean name + effect selector) ----
     function showVFXEditor() {
         const modalDiv = document.createElement('div');
         modalDiv.className = 'post-modal';
         const currentVFX = getUserVFX();
-        
         modalDiv.innerHTML = `
-            <div class="modal-window" style="max-width: 480px;">
+            <div class="modal-window" style="max-width: 500px;">
                 <button class="close-modal-btn" id="closeVFXEdit">✕</button>
                 <h3>🎨 CUSTOMIZE USERNAME + VFX</h3>
                 <div style="display:flex; justify-content:center; margin:15px 0;">
@@ -876,21 +883,18 @@
                 <label class="file-upload-label" style="display:block; text-align:center; margin-bottom:16px;">📂 upload avatar
                     <input type="file" id="profileImageUpload" accept="image/*">
                 </label>
-                <input type="text" id="editNameInput" value="${escapeHtml(getUserName())}" maxlength="28" style="width:100%; padding:12px; background:#111; border:1px solid #444; border-radius:28px; margin-bottom:16px;">
-                
+                <input type="text" id="editNameInput" value="${escapeHtml(getUserName())}" maxlength="28" style="width:100%; padding:12px; background:#1e1e1e; color:white; border-radius:28px; margin-bottom:16px;">
                 <div style="margin: 10px 0 5px; font-size:0.8rem;">✨ SELECT NAME EFFECT</div>
                 <div class="vfx-grid" id="vfxSelectorGrid">
                     ${VFX_EFFECTS.map(vfx => `<button data-vfx="${vfx.id}" class="vfx-option ${currentVFX === vfx.id ? 'active-vfx' : ''}">${vfx.name}</button>`).join('')}
                 </div>
-                
                 <button id="saveVFXBtn" style="background:white; color:black; width:100%; padding:12px; border-radius:40px; margin-top:10px; font-weight:bold;">SAVE CHANGES</button>
             </div>
         `;
         document.body.appendChild(modalDiv);
         const closeModal = () => modalDiv.remove();
         modalDiv.querySelector('#closeVFXEdit').addEventListener('click', closeModal);
-        modalDiv.addEventListener('click', (e) => { if (e.target === modalDiv) closeModal(); });
-        
+        modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) closeModal(); });
         let selectedVFX = currentVFX;
         const vfxBtns = modalDiv.querySelectorAll('#vfxSelectorGrid .vfx-option');
         vfxBtns.forEach(btn => {
@@ -900,24 +904,20 @@
                 selectedVFX = btn.getAttribute('data-vfx');
             });
         });
-        
         const fileUpload = modalDiv.querySelector('#profileImageUpload');
         const previewImg = modalDiv.querySelector('#profilePreviewEdit');
         fileUpload.addEventListener('change', (e) => {
             const file = e.target.files[0];
-            if (file && file.type.startsWith('image/')) {
+            if(file && file.type.startsWith('image/')) {
                 const reader = new FileReader();
                 reader.onload = (ev) => { previewImg.src = ev.target.result; };
                 reader.readAsDataURL(file);
             }
         });
-        
-        const saveBtn = modalDiv.querySelector('#saveVFXBtn');
-        saveBtn.addEventListener('click', () => {
+        modalDiv.querySelector('#saveVFXBtn').addEventListener('click', () => {
             const newName = modalDiv.querySelector('#editNameInput').value;
             setUserNameAndVFX(newName, selectedVFX);
-            const newAvatar = previewImg.src;
-            if (newAvatar && newAvatar !== getProfilePicture()) setProfilePicture(newAvatar);
+            if(previewImg.src !== getProfilePicture()) setProfilePicture(previewImg.src);
             closeModal();
         });
     }
@@ -925,13 +925,13 @@
     function showPostCreationTab() {
         const modalBg = document.createElement('div');
         modalBg.className = 'post-modal';
-        modalBg.innerHTML = `<div class="modal-window"><button class="close-modal-btn">✕</button><h2>NEW POST</h2>
-            <input type="text" id="modalCaptionInput" placeholder="caption *" style="width:100%; margin-bottom:12px; padding:12px; background:#111; border-radius:28px;">
-            <label class="file-upload-label">📁 upload image<input type="file" id="postImageUpload" accept="image/*"></label>
-            <input type="text" id="modalPhotoUrlInput" placeholder="or image URL" style="width:100%; margin:12px 0; padding:12px; background:#111; border-radius:28px;">
-            <img id="modalPreviewImg" style="max-width:100%; max-height:100px; display:none; margin:8px 0;">
-            <textarea id="modalTextBody" rows="4" placeholder="hidden text..." style="width:100%; margin:12px 0; padding:12px; background:#111; border-radius:24px;"></textarea>
-            <button id="confirmPublishBtn" style="background:white; color:black; width:100%; padding:12px; border-radius:40px;">⬆️ PUBLISH</button>
+        modalBg.innerHTML = `<div class="modal-window"><button class="close-modal-btn">✕</button><h2>✨ NEW POST</h2>
+            <input type="text" id="modalCaptionInput" placeholder="caption * (bright & visible)" style="width:100%; margin-bottom:12px; padding:12px; background:#1e1e1e; color:white; border-radius:28px;">
+            <label class="file-upload-label" style="background:#2a2a2a;">📁 upload image<input type="file" id="postImageUpload" accept="image/*"></label>
+            <input type="text" id="modalPhotoUrlInput" placeholder="or image URL (optional)" style="width:100%; margin:12px 0; padding:12px; background:#1e1e1e; color:white; border-radius:28px;">
+            <img id="modalPreviewImg" style="max-width:100%; max-height:100px; display:none; margin:8px 0; border-radius:16px;">
+            <textarea id="modalTextBody" rows="4" placeholder="hidden text content (visible in modal)" style="width:100%; margin:12px 0; padding:14px; background:#181818; color:#f0f0f0; border-radius:24px;"></textarea>
+            <button id="confirmPublishBtn" style="background:white; color:black; width:100%; padding:12px; border-radius:40px; font-weight:bold;">⬆️ PUBLISH</button>
         </div>`;
         document.body.appendChild(modalBg);
         const closeAll = () => modalBg.remove();
